@@ -2,6 +2,7 @@ import { useState } from 'react'
 import './App.css'
 import title from './assets/title.png'
 import start from './assets/start.png'
+import Timer from './components/Timer'
 
 function App() {
   const [started, setStarted] = useState(false)
@@ -18,7 +19,10 @@ function App() {
       )}
 
       {started && (
-        <section className="game-area"></section>
+        <section className="game-area">
+          <Timer />
+          {}
+        </section>
       )}
     </>
   )

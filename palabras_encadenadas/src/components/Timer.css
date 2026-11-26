@@ -1,0 +1,25 @@
+
+.timer {
+  position: fixed;
+  top: 10rem;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0.2em 0.6em;
+  background: #1a1a1a;
+  border: 3px solid #284e95;
+  color: #eeff00;
+  font-family: 'Press Start 2P', monospace;
+  font-size: clamp(2.5rem, 10vw, 4.5rem);
+  letter-spacing: 0.1em;
+  text-shadow: 0 0 10px rgba(255, 59, 48, 0.8);
+  user-select: none;
+}
+
+.danger {
+  animation: blink 0.75s steps(1, end) infinite;
+  color: red;
+}
+
+@keyframes blink {
+  50% { opacity: 0.4; }
+}

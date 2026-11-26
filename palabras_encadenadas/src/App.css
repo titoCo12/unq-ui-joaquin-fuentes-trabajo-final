@@ -1,4 +1,4 @@
-.title-wrap {
+.title-area {
   width: 100%;
   overflow: hidden;
 }
@@ -11,6 +11,26 @@
   width: 100%;
   min-width: 900px;
   height: auto;
+}
+
+.start-button {
+  display: block;
+  margin: clamp(2rem, 8vw, 6rem) auto 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  width: clamp(125px, 10vw, 225px);
+}
+
+.start-image {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.start-image:hover {
+  opacity: 0.8;
 }
 
 /* Evitar que se aplaste todo en vista mobile */

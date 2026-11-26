@@ -75,7 +75,3 @@
 .word-input:focus {
   border-color: #2c5aae;
 }
-
-.word-input:disabled {
-  opacity: 0.5;
-}

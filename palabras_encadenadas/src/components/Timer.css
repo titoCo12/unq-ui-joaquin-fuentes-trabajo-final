@@ -21,3 +21,8 @@
 @keyframes blink {
   50% { opacity: 0.4; }
 }
+
+.over {
+    color: red;
+    opacity: 0.4;
+}

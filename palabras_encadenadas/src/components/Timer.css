@@ -1,9 +1,7 @@
 
 .timer {
-  position: fixed;
-  top: 10rem;
-  left: 50%;
-  transform: translateX(-50%);
+  position: static;
+  transform: none;
   padding: 0.2em 0.6em;
   background: #1a1a1a;
   border: 3px solid #284e95;

@@ -1,14 +1,17 @@
 import {useState, useEffect} from 'react'
 import './Timer.css';
 
-function Timer() {
+function Timer({onFinish}) {
   const [timeLeft, setTimeLeft] = useState(15)
 
   useEffect(() => {
-    if (timeLeft === 0) return
-    const id = setTimeout(() => setTimeLeft((t) => t - 1), 1000)
-    return () => clearTimeout(id)
-  }, [timeLeft])
+    if (timeLeft === 0) {
+      onFinish?.();
+      return;
+    }
+    const id = setTimeout(() => setTimeLeft((t) => t - 1), 1000);
+    return () => clearTimeout(id);
+  }, [timeLeft, onFinish]);
 
   return (
     <div className="timer">
@@ -16,7 +19,7 @@ function Timer() {
         {String(timeLeft).padStart(2, '0')}
       </span>
     </div>
-  )
+  );
 }
 
 export default Timer

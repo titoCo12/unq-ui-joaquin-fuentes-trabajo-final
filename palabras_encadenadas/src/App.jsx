@@ -1,11 +1,13 @@
-import { useState } from 'react'
+import { useState, useCallback } from 'react'
 import './App.css'
 import title from './assets/title.png'
 import start from './assets/start.png'
 import Timer from './components/Timer'
 
 function App() {
-  const [started, setStarted] = useState(false)
+  const [started, setStarted] = useState(false);
+  const [finish, setFinish] = useState(false);
+  const handleFinish = useCallback(() => setFinish(true), [])
 
   return (
     <>
@@ -20,8 +22,16 @@ function App() {
 
       {started && (
         <section className="game-area">
-          <Timer />
-          {}
+          <Timer onFinish={handleFinish}/>
+          <div className='words-area'>
+            <input 
+              className='word-input' 
+              disabled={finish} 
+              autoFocus 
+              autoComplete='off'
+              placeholder= {finish? 'Score: 0' : '...'}
+            />
+          </div>
         </section>
       )}
     </>

@@ -2,8 +2,9 @@ import { useState, useCallback } from 'react'
 import './App.css'
 import title from './assets/title.png'
 import start from './assets/start.png'
-import Timer from './components/Timer'
-import Input from './components/Input'
+import Timer from './components/Timer/Timer'
+import Input from './components/Input/Input'
+import Score from './components/Score/Score'
 
 function App() {
   const [started, setStarted] = useState(false);
@@ -26,6 +27,7 @@ function App() {
         <section className="game-area">
           <Timer onFinish={handleFinish}/>
           <Input finish={finish}/>
+          <Score/>
         </section>
       )}
     </>

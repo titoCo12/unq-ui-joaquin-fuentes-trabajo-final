@@ -1,0 +1,4 @@
+.score {
+  font-size: clamp(1.25rem, 5vw, 2.25rem);
+  margin-top: -14rem;
+}

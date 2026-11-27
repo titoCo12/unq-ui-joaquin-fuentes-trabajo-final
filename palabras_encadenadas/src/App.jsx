@@ -3,15 +3,13 @@ import './App.css'
 import title from './assets/title.png'
 import start from './assets/start.png'
 import Timer from './components/Timer'
+import Input from './components/Input'
 
 function App() {
   const [started, setStarted] = useState(false);
   const [finish, setFinish] = useState(false);
-  const [word, setWord] = useState('')
-  const handleFinish = useCallback(() => {
-    setFinish(true)
-    setWord('');
-  }, [])
+  
+  const handleFinish = useCallback(() => setFinish(true), [])
 
   return (
     <>
@@ -27,21 +25,7 @@ function App() {
       {started && (
         <section className="game-area">
           <Timer onFinish={handleFinish}/>
-          <div className='words-area'>
-            <input 
-              className='word-input' 
-              value = {word}
-              onChange={(e) => setWord(e.target.value)}
-              onKeyDown={(e) => {
-                if (e.key === ' ') e.preventDefault()
-              }}
-              onPaste={(e) => e.preventDefault()}
-              disabled={finish} 
-              autoFocus 
-              autoComplete='off'
-              placeholder= {finish? 'Score: 0' : '...'}
-            />
-          </div>
+          <Input finish={finish}/>
         </section>
       )}
     </>

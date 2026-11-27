@@ -22,7 +22,7 @@ function Input({finish}) {
                 disabled={finish} 
                 autoFocus 
                 autoComplete='off'
-                placeholder= {finish? 'Score: 0' : '...'}
+                placeholder= {finish? 'X_X' : '...'}
             />
         </div>
     );

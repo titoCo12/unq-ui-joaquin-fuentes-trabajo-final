@@ -7,7 +7,11 @@ import Timer from './components/Timer'
 function App() {
   const [started, setStarted] = useState(false);
   const [finish, setFinish] = useState(false);
-  const handleFinish = useCallback(() => setFinish(true), [])
+  const [word, setWord] = useState('')
+  const handleFinish = useCallback(() => {
+    setFinish(true)
+    setWord('');
+  }, [])
 
   return (
     <>
@@ -26,6 +30,12 @@ function App() {
           <div className='words-area'>
             <input 
               className='word-input' 
+              value = {word}
+              onChange={(e) => setWord(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === ' ') e.preventDefault()
+              }}
+              onPaste={(e) => e.preventDefault()}
               disabled={finish} 
               autoFocus 
               autoComplete='off'

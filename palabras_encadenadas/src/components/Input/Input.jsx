@@ -16,7 +16,7 @@ function Input({finish}) {
                 value = {word}
                 onChange={(e) => setWord(e.target.value)}
                 onKeyDown={(e) => {
-                    if (e.key === ' ') e.preventDefault()
+                    if (e.key === ' ' || /[0-9]/.test(e.key)) e.preventDefault()
                 }}
                 onPaste={(e) => e.preventDefault()}
                 disabled={finish} 

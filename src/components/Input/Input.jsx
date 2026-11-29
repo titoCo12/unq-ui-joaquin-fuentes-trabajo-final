@@ -1,27 +1,52 @@
-import {useState, useEffect} from 'react';
+import {useState, useEffect, useRef} from 'react';
 import './Input.css';
+import {validateWord} from '../../utils/validateWord.js';
+
 
 function Input({finish, scoreChange, resetTimer}) {
     const [word, setWord] = useState('');
     const [nextLetter, setNextLetter] = useState('');
+    const [message, setMessage] = useState('');
+    const [isChecking, setIsChecking] = useState(false);
+    const finishRef = useRef(finish);
 
     useEffect(() => {
+        finishRef.current = finish;
         if (finish) setWord('');
     }, [finish]);
 
+    const handleSubmit = async (e) => {
+        e.preventDefault();
+        const score = word.length;
+        if (isChecking || score <= 1) return;
+
+        setIsChecking(true);
+        try {
+            const exists = await validateWord(word);
+            if (finishRef.current) return;
+
+            if (!exists) {
+                setMessage(`La palabra "${word}" no es válida`);
+                return;
+            }
+
+            const lastLetter = word.slice(-1);
+            scoreChange(score);
+            resetTimer(15);
+            setNextLetter(lastLetter);
+            setWord(lastLetter);
+            setMessage(`+${score}`);
+        } catch {
+            setMessage('No se pudó validar la palabra');
+            resetTimer(15);
+        } finally {
+            setIsChecking(false);
+        }
+    };
+
     return (
-        <form 
-            className='words-area'
-            onSubmit={(e) => {
-                    e.preventDefault();
-                    const score = word.length;
-                    if (score <= 1) return;
-                    const lastChar = word.slice(-1);
-                    scoreChange(score);
-                    resetTimer(15);
-                    setNextLetter(lastChar);
-                    setWord(lastChar);
-            }}>
+        <form className='words-area' onSubmit={handleSubmit}>
+            {message && !finish && <p className='word-message'>{message}</p>}
             <input 
                 className='word-input' 
                 value = {word}
@@ -39,6 +64,7 @@ function Input({finish, scoreChange, resetTimer}) {
                 autoFocus 
                 autoComplete='off'
                 placeholder= {finish? 'X_X' : '...'}
+                readOnly={isChecking}
             />
         </form>
     );

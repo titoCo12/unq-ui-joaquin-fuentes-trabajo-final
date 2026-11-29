@@ -2,6 +2,7 @@ import {useState, useEffect, useRef} from 'react';
 import './Input.css';
 import {validateWord} from '../../utils/validateWord.js';
 import Message from '../Message/Message';
+import { normalize } from '../../utils/normalize.js';
 
 
 function Input({finish, scoreChange, resetTimer}) {
@@ -23,6 +24,11 @@ function Input({finish, scoreChange, resetTimer}) {
 
         setIsChecking(true);
         try {
+            if (!word.toLowerCase().startsWith(nextLetter.toLowerCase())) {
+                setMessage(`La palabra "${word}" no respeta la regla de encadenamiento`);
+                return;
+            }
+
             const exists = await validateWord(word);
             if (finishRef.current) return;
 
@@ -31,7 +37,7 @@ function Input({finish, scoreChange, resetTimer}) {
                 return;
             }
 
-            const lastLetter = word.slice(-1);
+            const lastLetter = normalize(word.slice(-1));
             scoreChange(score);
             resetTimer(15);
             setNextLetter(lastLetter);
@@ -51,12 +57,7 @@ function Input({finish, scoreChange, resetTimer}) {
             <input 
                 className='word-input' 
                 value = {word}
-                onChange={
-                    (e) => {
-                        const value = e.target.value;
-                        if (value.startsWith(nextLetter)) setWord(value);
-                    }
-                }
+                onChange={(e) => setWord(e.target.value)}
                 onKeyDown={(e) => {
                     if (e.key === ' ' || /[0-9]/.test(e.key)) e.preventDefault()
                 }}

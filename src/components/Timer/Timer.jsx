@@ -5,7 +5,7 @@ function Timer({onFinish, setTime, time, paused, hasStarted}) {
 
   useEffect(() => {
     if (time === 0) {
-      onFinish?.();
+      onFinish?.(false);
       return;
     }
     if (paused) return;
@@ -17,7 +17,10 @@ function Timer({onFinish, setTime, time, paused, hasStarted}) {
   useEffect(() => {
     if (!hasStarted) return; // ignore leaving the window before the game starts
 
-    const endTimer = () => setTime(0)
+    const endTimer = () => {
+      onFinish?.(true)
+      setTime(0)
+    }
     const handleVisibility = () => {
       if (document.hidden) endTimer()
     }
@@ -29,7 +32,7 @@ function Timer({onFinish, setTime, time, paused, hasStarted}) {
       document.removeEventListener('visibilitychange', handleVisibility)
       window.removeEventListener('blur', endTimer)
     }
-  }, [hasStarted, setTime])
+  }, [hasStarted, setTime, onFinish])
 
   return (
     <div className="timer">

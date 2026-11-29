@@ -6,7 +6,7 @@ import { normalize } from '../../utils/normalize.js';
 import WordChain from '../WordChain/WordChain';
 
 
-function Input({finish, scoreChange, resetTimer, isChecking, setIsChecking}) {
+function Input({finish, scoreChange, resetTimer, isChecking, setIsChecking, cheated}) {
     const [word, setWord] = useState('');
     const [nextLetter, setNextLetter] = useState('');
     const [message, setMessage] = useState({text: '', rejected: false});
@@ -67,12 +67,16 @@ function Input({finish, scoreChange, resetTimer, isChecking, setIsChecking}) {
         }
     };
 
+    const endMessage = cheated
+        ? 'ronda terminada por trampa!'
+        : 'se acabo el tiempo!';
+
     return (
         <form className='words-area' onSubmit={handleSubmit}>
             <Message 
-                text={finish ? '' : message.text} 
+                text={finish ? endMessage : message.text}
                 loading={isChecking && !finish}
-                rejected={message.rejected}
+                rejected={finish || message.rejected}
             />
             <div className='input-anchor'>
                 <WordChain words={chain} />

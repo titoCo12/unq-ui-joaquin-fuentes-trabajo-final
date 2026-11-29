@@ -1,4 +1,4 @@
-import { useState, useCallback } from 'react';
+import { useState, useCallback , useRef} from 'react';
 import './GameArea.css';
 import Timer from '../../components/Timer/Timer';
 import Input from '../../components/Input/Input';
@@ -6,13 +6,20 @@ import Score from '../../components/Score/Score';
 
 function GameArea() {
   const [finish, setFinish] = useState(false);
+  const [cheated, setCheated] = useState(false);
+  const finishedRef = useRef(false);
   const [score, setScore] = useState(0);
   const [time, setTime] = useState(15);
   const [isChecking, setIsChecking] = useState(false);
 
-  const handleFinish = useCallback(() => setFinish(true), [])
-  const handleScoreChange = useCallback((value) => setScore(prev => prev + value), [])
-  const handleTimeReset = () => setTime(15)
+  const handleFinish = useCallback((isCheating) => {
+    if (finishedRef.current) return;
+    finishedRef.current = true;
+    setFinish(true);
+    setCheated(isCheating);
+  }, []);
+  const handleScoreChange = useCallback((value) => setScore(prev => prev + value), []);
+  const handleTimeReset = () => setTime(15);
   const hasStarted = score > 0;
 
   return (
@@ -30,6 +37,7 @@ function GameArea() {
         resetTimer={handleTimeReset} 
         isChecking={isChecking}
         setIsChecking={setIsChecking}
+        cheated={cheated}
       />
       <Score value={score}/>
     </section>

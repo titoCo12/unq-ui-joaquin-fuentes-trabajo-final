@@ -1,6 +1,7 @@
 import {useState, useEffect, useRef} from 'react';
 import './Input.css';
 import {validateWord} from '../../utils/validateWord.js';
+import Message from '../Message/Message';
 
 
 function Input({finish, scoreChange, resetTimer}) {
@@ -26,7 +27,7 @@ function Input({finish, scoreChange, resetTimer}) {
             if (finishRef.current) return;
 
             if (!exists) {
-                setMessage(`La palabra "${word}" no es válida`);
+                setMessage(`La palabra "${word}" no existe`);
                 return;
             }
 
@@ -46,7 +47,7 @@ function Input({finish, scoreChange, resetTimer}) {
 
     return (
         <form className='words-area' onSubmit={handleSubmit}>
-            {message && !finish && <p className='word-message'>{message}</p>}
+            <Message text={finish ? '' : message} />
             <input 
                 className='word-input' 
                 value = {word}

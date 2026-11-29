@@ -1,0 +1,8 @@
+.word-message {
+    min-height: 1.5em;
+    margin: 0;
+    font-family: 'Press Start 2P', monospace;
+    color: #eeff00;
+    text-shadow: 0 0 10px rgba(255, 59, 48, 0.8);
+    text-transform: uppercase;
+}

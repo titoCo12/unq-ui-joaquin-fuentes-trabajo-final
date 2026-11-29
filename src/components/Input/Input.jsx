@@ -14,9 +14,10 @@ function Input({finish, scoreChange, resetTimer}) {
             onSubmit={(e) => {
                     e.preventDefault();
                     if (!word) return;
-                    scoreChange(word.length);
+                    const score = word.length;
+                    scoreChange(score);
                     resetTimer();
-                    setWord('');
+                    setWord(word.charAt(score-1));
             }}>
             <input 
                 className='word-input' 

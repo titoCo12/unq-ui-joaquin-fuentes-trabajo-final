@@ -2,7 +2,7 @@
 .timer {
   position: static;
   transform: none;
-  padding: 0.2em 0.6em;
+  padding: 0.325em 0.375em 0.2em 0.6em;
   background: #1a1a1a;
   border: 3px solid #284e95;
   color: #eeff00;

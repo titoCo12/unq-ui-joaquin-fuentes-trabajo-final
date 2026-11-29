@@ -8,7 +8,9 @@ import { normalize } from '../../utils/normalize.js';
 function Input({finish, scoreChange, resetTimer, isChecking, setIsChecking}) {
     const [word, setWord] = useState('');
     const [nextLetter, setNextLetter] = useState('');
-    const [message, setMessage] = useState('');
+    const [message, setMessage] = useState({text: '', rejected: false});
+    const accept = (text) => setMessage({text, rejected: false});
+    const reject = (text) => setMessage({text, rejected: true});
     const finishRef = useRef(finish);
     const usedWords = useRef([]);
 
@@ -32,12 +34,12 @@ function Input({finish, scoreChange, resetTimer, isChecking, setIsChecking}) {
             const lastLetter = normalizedWord.slice(-1);
 
             if (!normalizedWord.startsWith(nextLetter.toLowerCase())) {
-                setMessage(`La palabra "${word}" no respeta la regla de encadenamiento`);
+                reject(`La palabra "${word}" \nno respeta la regla de encadenamiento`);
                 return;
             }
 
             if (usedWords.current.includes(normalizedWord)) {
-                setMessage(`La palabra "${word}" ya fue utilizada`);
+                reject(`La palabra "${word}" \nya fue utilizada`);
                 return;
             }
 
@@ -45,7 +47,7 @@ function Input({finish, scoreChange, resetTimer, isChecking, setIsChecking}) {
             if (finishRef.current) return;
 
             if (!exists) {
-                setMessage(`La palabra "${word}" no existe`);
+                reject(`La palabra "${word}" \nno existe`);
                 return;
             }
             
@@ -54,9 +56,9 @@ function Input({finish, scoreChange, resetTimer, isChecking, setIsChecking}) {
             setNextLetter(lastLetter);
             setWord(lastLetter);
             usedWords.current.push(normalizedWord);
-            setMessage(`+${score}`);
+            accept(`+${score}`);
         } catch {
-            setMessage('No se pudó validar la palabra :(');
+            reject('No se pudó validar la palabra :(');
         } finally {
             setIsChecking(false);
         }
@@ -64,7 +66,11 @@ function Input({finish, scoreChange, resetTimer, isChecking, setIsChecking}) {
 
     return (
         <form className='words-area' onSubmit={handleSubmit}>
-            <Message text={finish ? '' : message} loading={isChecking && !finish}/>
+            <Message 
+                text={finish ? '' : message.text} 
+                loading={isChecking && !finish}
+                rejected={message.rejected}
+            />
             <input 
                 className='word-input' 
                 value = {word}

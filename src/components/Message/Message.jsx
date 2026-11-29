@@ -1,7 +1,10 @@
 import './Message.css';
 
-function Message({text, loading}) {
-    return <p className={loading ? 'word-message loading' : 'word-message'}>{loading ? '' : text}</p>
-}
+function Message({text, rejected, loading}) {
+    let className = 'word-message';
+    if (loading) className += ' loading';
+    else if (rejected) className += ' rejected';
 
+    return <p className={className}>{loading ? '' : text}</p>;
+}
 export default Message;

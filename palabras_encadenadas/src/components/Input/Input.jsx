@@ -1,16 +1,23 @@
 import {useState, useEffect} from 'react';
 import './Input.css';
 
-function Input({finish}) {
+function Input({finish, scoreChange, resetTimer}) {
     const [word, setWord] = useState('');
 
     useEffect(() => {
         if (finish) setWord('');
     }, [finish]);
 
-
     return (
-        <div className='words-area'>
+        <form 
+            className='words-area'
+            onSubmit={(e) => {
+                    e.preventDefault();
+                    if (!word) return;
+                    scoreChange(word.length);
+                    resetTimer();
+                    setWord('');
+            }}>
             <input 
                 className='word-input' 
                 value = {word}
@@ -24,7 +31,7 @@ function Input({finish}) {
                 autoComplete='off'
                 placeholder= {finish? 'X_X' : '...'}
             />
-        </div>
+        </form>
     );
 }
 

@@ -1,21 +1,20 @@
 import {useState, useEffect} from 'react'
 import './Timer.css';
 
-function Timer({onFinish}) {
-  const [timeLeft, setTimeLeft] = useState(15)
+function Timer({onFinish, setTime, time}) {
 
   useEffect(() => {
 
-    if (timeLeft === 0) {
+    if (time === 0) {
       onFinish?.();
       return;
     }
-    const id = setTimeout(() => setTimeLeft((t) => t - 1), 1000);
+    const id = setTimeout(() => setTime((t) => t - 1), 1000);
     return () => clearTimeout(id);
-  }, [timeLeft, onFinish]);
+  }, [time, onFinish, setTime]);
 
   useEffect(() => {
-    const endTimer = () => setTimeLeft(0)
+    const endTimer = () => setTime(0)
     const handleVisibility = () => {
       if (document.hidden) endTimer()
     }
@@ -27,12 +26,12 @@ function Timer({onFinish}) {
       document.removeEventListener('visibilitychange', handleVisibility)
       window.removeEventListener('blur', endTimer)
     }
-  }, [])
+  }, [setTime])
 
   return (
     <div className="timer">
-      <span className={timeLeft === 0 ? 'over' : timeLeft <= 5 ? 'danger': ''}>
-        {String(timeLeft).padStart(2, '0')}
+      <span className={time === 0 ? 'over' : time <= 5 ? 'danger': ''}>
+        {String(time).padStart(2, '0')}
       </span>
     </div>
   );

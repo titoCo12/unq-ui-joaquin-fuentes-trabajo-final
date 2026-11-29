@@ -1,21 +1,25 @@
-import { useState, useCallback } from 'react'
-import './GameArea.css'
-import Timer from '../../components/Timer/Timer'
-import Input from '../../components/Input/Input'
-import Score from '../../components/Score/Score'
+import { useState, useCallback } from 'react';
+import './GameArea.css';
+import Timer from '../../components/Timer/Timer';
+import Input from '../../components/Input/Input';
+import Score from '../../components/Score/Score';
 
 function GameArea() {
-  const [finish, setFinish] = useState(false)
+  const [finish, setFinish] = useState(false);
+  const [score, setScore] = useState(0);
+  const [time, setTime] = useState(15);
 
   const handleFinish = useCallback(() => setFinish(true), [])
+  const handleScoreChange = useCallback((value) => setScore(prev => prev + value), [])
+  const handleTimeReset = () => setTime(15)
 
   return (
     <section className="game-area">
-      <Timer onFinish={handleFinish} />
-      <Input finish={finish} />
-      <Score />
+      <Timer onFinish={handleFinish} setTime={setTime} time={time}/>
+      <Input finish={finish} scoreChange={handleScoreChange} resetTimer={handleTimeReset}/>
+      <Score value={score}/>
     </section>
   )
 }
 
-export default GameArea
+export default GameArea;

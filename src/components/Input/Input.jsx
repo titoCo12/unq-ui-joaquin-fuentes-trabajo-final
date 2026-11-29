@@ -11,10 +11,15 @@ function Input({finish, scoreChange, resetTimer}) {
     const [message, setMessage] = useState('');
     const [isChecking, setIsChecking] = useState(false);
     const finishRef = useRef(finish);
+    const usedWords = useRef([]);
 
     useEffect(() => {
         finishRef.current = finish;
-        if (finish) setWord('');
+        if (finish) {
+            setWord('');
+            usedWords.current = [];
+        }
+
     }, [finish]);
 
     const handleSubmit = async (e) => {
@@ -24,8 +29,16 @@ function Input({finish, scoreChange, resetTimer}) {
 
         setIsChecking(true);
         try {
-            if (!word.toLowerCase().startsWith(nextLetter.toLowerCase())) {
+            const normalizedWord = normalize(word);
+            const lastLetter = normalizedWord.slice(-1);
+
+            if (!normalizedWord.startsWith(nextLetter.toLowerCase())) {
                 setMessage(`La palabra "${word}" no respeta la regla de encadenamiento`);
+                return;
+            }
+
+            if (usedWords.current.includes(normalizedWord)) {
+                setMessage(`La palabra "${word}" ya fue utilizada`);
                 return;
             }
 
@@ -36,12 +49,12 @@ function Input({finish, scoreChange, resetTimer}) {
                 setMessage(`La palabra "${word}" no existe`);
                 return;
             }
-
-            const lastLetter = normalize(word.slice(-1));
+            
             scoreChange(score);
             resetTimer(15);
             setNextLetter(lastLetter);
             setWord(lastLetter);
+            usedWords.current.push(normalizedWord);
             setMessage(`+${score}`);
         } catch {
             setMessage('No se pudó validar la palabra');

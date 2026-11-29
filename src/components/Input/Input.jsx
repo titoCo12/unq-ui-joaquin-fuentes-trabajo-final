@@ -3,6 +3,7 @@ import './Input.css';
 import {validateWord} from '../../utils/validateWord.js';
 import Message from '../Message/Message';
 import { normalize } from '../../utils/normalize.js';
+import WordChain from '../WordChain/WordChain';
 
 
 function Input({finish, scoreChange, resetTimer, isChecking, setIsChecking}) {
@@ -13,6 +14,7 @@ function Input({finish, scoreChange, resetTimer, isChecking, setIsChecking}) {
     const reject = (text) => setMessage({text, rejected: true});
     const finishRef = useRef(finish);
     const usedWords = useRef([]);
+    const [chain, setChain] = useState([]);
 
     useEffect(() => {
         finishRef.current = finish;
@@ -56,6 +58,7 @@ function Input({finish, scoreChange, resetTimer, isChecking, setIsChecking}) {
             setNextLetter(lastLetter);
             setWord(lastLetter);
             usedWords.current.push(normalizedWord);
+            setChain(prev => [normalizedWord, ...prev].slice(0, 8));
             accept(`+${score}`);
         } catch {
             reject('No se pudó validar la palabra :(');
@@ -71,20 +74,23 @@ function Input({finish, scoreChange, resetTimer, isChecking, setIsChecking}) {
                 loading={isChecking && !finish}
                 rejected={message.rejected}
             />
-            <input 
-                className='word-input' 
-                value = {word}
-                onChange={(e) => setWord(e.target.value)}
-                onKeyDown={(e) => {
-                    if (e.key === ' ' || /[0-9]/.test(e.key)) e.preventDefault()
-                }}
-                onPaste={(e) => e.preventDefault()}
-                disabled={finish} 
-                autoFocus 
-                autoComplete='off'
-                placeholder= {finish? 'X_X' : '...'}
-                readOnly={isChecking}
-            />
+            <div className='input-anchor'>
+                <WordChain words={chain} />
+                <input 
+                    className='word-input' 
+                    value = {word}
+                    onChange={(e) => setWord(e.target.value)}
+                    onKeyDown={(e) => {
+                        if (e.key === ' ' || /[0-9]/.test(e.key)) e.preventDefault()
+                    }}
+                    onPaste={(e) => e.preventDefault()}
+                    disabled={finish} 
+                    autoFocus 
+                    autoComplete='off'
+                    placeholder= {finish? 'X_X' : '...'}
+                    readOnly={isChecking}
+                />
+            </div>
         </form>
     );
 }

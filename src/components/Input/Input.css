@@ -7,7 +7,7 @@
 }
 
 .word-input {
-  min-width: min(90%, 300px);
+  min-width: min(90vw, 300px);
   padding: 0.6em 0.8em;
   field-sizing: content;
   background: #1a1a1a;
@@ -23,4 +23,8 @@
 
 .word-input:focus {
   border-color: #2c5aae;
+}
+
+.input-anchor {
+    position: relative;
 }

@@ -1,0 +1,47 @@
+.word-chain {
+    --chain-width: 64px;
+    --chain-height: 32px;
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    right: 100%;
+    width: max-content;
+    display: flex;
+    flex-direction: row-reverse;
+    gap: var(--chain-width);
+    padding-right: var(--chain-width);
+    z-index: 1;
+}
+
+.chain-box {
+    position: relative;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    padding: 0 0.8em;
+    background: #1a1a1a;
+    border: 3px solid #284e95;
+    color: #eeff00;
+    font-family: 'Press Start 2P', monospace;
+    text-transform: uppercase;
+}
+
+.chain-box::after {
+    content: '';
+    position: absolute;
+    left: calc(100% + 3px);
+    top: 50%;
+    transform: translateY(-50%);
+    width: var(--chain-width);
+    height: var(--chain-height);
+    background: url('../../assets/chains.png') center / 100% 100% no-repeat;
+    image-rendering: pixelated;
+}
+
+.chain-box:first-child::after {
+    animation: show-chain 0s 0.4s backwards;
+}
+
+@keyframes show-chain {
+    from { visibility: hidden; }
+}

@@ -3,6 +3,7 @@ import './Input.css';
 
 function Input({finish, scoreChange, resetTimer}) {
     const [word, setWord] = useState('');
+    const [nextLetter, setNextLetter] = useState('');
 
     useEffect(() => {
         if (finish) setWord('');
@@ -13,16 +14,23 @@ function Input({finish, scoreChange, resetTimer}) {
             className='words-area'
             onSubmit={(e) => {
                     e.preventDefault();
-                    if (!word) return;
                     const score = word.length;
+                    if (score <= 1) return;
+                    const lastChar = word.slice(-1);
                     scoreChange(score);
-                    resetTimer();
-                    setWord(word.charAt(score-1));
+                    resetTimer(15);
+                    setNextLetter(lastChar);
+                    setWord(lastChar);
             }}>
             <input 
                 className='word-input' 
                 value = {word}
-                onChange={(e) => setWord(e.target.value)}
+                onChange={
+                    (e) => {
+                        const value = e.target.value;
+                        if (value.startsWith(nextLetter)) setWord(value);
+                    }
+                }
                 onKeyDown={(e) => {
                     if (e.key === ' ' || /[0-9]/.test(e.key)) e.preventDefault()
                 }}

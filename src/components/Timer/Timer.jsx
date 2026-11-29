@@ -1,15 +1,13 @@
 import {useState, useEffect} from 'react'
 import './Timer.css';
 
-function Timer({onFinish, setTime, time, paused}) {
+function Timer({onFinish, setTime, time, paused, hasStarted}) {
 
   useEffect(() => {
-
     if (time === 0) {
       onFinish?.();
       return;
     }
-  
     if (paused) return;
 
     const id = setTimeout(() => setTime((t) => t - 1), 1000);
@@ -17,6 +15,8 @@ function Timer({onFinish, setTime, time, paused}) {
   }, [time, paused, onFinish, setTime]);
 
   useEffect(() => {
+    if (!hasStarted) return; // ignore leaving the window before the game starts
+
     const endTimer = () => setTime(0)
     const handleVisibility = () => {
       if (document.hidden) endTimer()
@@ -29,7 +29,7 @@ function Timer({onFinish, setTime, time, paused}) {
       document.removeEventListener('visibilitychange', handleVisibility)
       window.removeEventListener('blur', endTimer)
     }
-  }, [setTime])
+  }, [hasStarted, setTime])
 
   return (
     <div className="timer">

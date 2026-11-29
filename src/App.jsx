@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import './App.css'
-import TitleArea from './layouts/TitleArea/TitleArea'
-import GameArea from './layouts/GameArea/GameArea'
+import TitleArea from './screens/TitleArea/TitleArea'
+import GameArea from './screens/GameArea/GameArea'
 
 function App() {
   const [started, setStarted] = useState(false)

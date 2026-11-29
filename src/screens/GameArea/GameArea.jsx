@@ -13,10 +13,17 @@ function GameArea() {
   const handleFinish = useCallback(() => setFinish(true), [])
   const handleScoreChange = useCallback((value) => setScore(prev => prev + value), [])
   const handleTimeReset = () => setTime(15)
+  const hasStarted = score > 0;
 
   return (
     <section className="game-area">
-      <Timer onFinish={handleFinish} setTime={setTime} time={time} paused={isChecking}/>
+      <Timer 
+        onFinish={handleFinish} 
+        setTime={setTime} 
+        time={time} 
+        paused={!hasStarted || isChecking}
+        hasStarted={hasStarted}
+      />
       <Input 
         finish={finish} 
         scoreChange={handleScoreChange} 

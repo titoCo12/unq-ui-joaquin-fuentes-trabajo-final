@@ -1,7 +1,7 @@
 import './Message.css';
 
-function Message({text}) {
-    return <p className='word-message'>{text}</p>;
+function Message({text, loading}) {
+    return <p className={loading ? 'word-message loading' : 'word-message'}>{loading ? '' : text}</p>
 }
 
 export default Message;

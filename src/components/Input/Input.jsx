@@ -5,11 +5,10 @@ import Message from '../Message/Message';
 import { normalize } from '../../utils/normalize.js';
 
 
-function Input({finish, scoreChange, resetTimer}) {
+function Input({finish, scoreChange, resetTimer, isChecking, setIsChecking}) {
     const [word, setWord] = useState('');
     const [nextLetter, setNextLetter] = useState('');
     const [message, setMessage] = useState('');
-    const [isChecking, setIsChecking] = useState(false);
     const finishRef = useRef(finish);
     const usedWords = useRef([]);
 
@@ -57,8 +56,7 @@ function Input({finish, scoreChange, resetTimer}) {
             usedWords.current.push(normalizedWord);
             setMessage(`+${score}`);
         } catch {
-            setMessage('No se pudó validar la palabra');
-            resetTimer(15);
+            setMessage('No se pudó validar la palabra :(');
         } finally {
             setIsChecking(false);
         }
@@ -66,7 +64,7 @@ function Input({finish, scoreChange, resetTimer}) {
 
     return (
         <form className='words-area' onSubmit={handleSubmit}>
-            <Message text={finish ? '' : message} />
+            <Message text={finish ? '' : message} loading={isChecking && !finish}/>
             <input 
                 className='word-input' 
                 value = {word}

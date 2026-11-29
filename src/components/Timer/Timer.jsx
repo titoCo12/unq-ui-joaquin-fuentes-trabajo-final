@@ -1,7 +1,7 @@
 import {useState, useEffect} from 'react'
 import './Timer.css';
 
-function Timer({onFinish, setTime, time}) {
+function Timer({onFinish, setTime, time, paused}) {
 
   useEffect(() => {
 
@@ -9,9 +9,12 @@ function Timer({onFinish, setTime, time}) {
       onFinish?.();
       return;
     }
+  
+    if (paused) return;
+
     const id = setTimeout(() => setTime((t) => t - 1), 1000);
     return () => clearTimeout(id);
-  }, [time, onFinish, setTime]);
+  }, [time, paused, onFinish, setTime]);
 
   useEffect(() => {
     const endTimer = () => setTime(0)

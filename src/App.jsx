@@ -5,9 +5,10 @@ import GameArea from './screens/GameArea/GameArea'
 
 function App() {
   const [started, setStarted] = useState(false)
+  const [round, setRound] = useState(0);
 
   return started
-    ? <GameArea />
+    ? <GameArea key={round} onRetry={() => setRound(prev => prev + 1)} />
     : <TitleArea onStart={() => setStarted(true)} />
 }
 

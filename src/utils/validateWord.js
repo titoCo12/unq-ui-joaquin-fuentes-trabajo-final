@@ -1,4 +1,4 @@
-const API_URL = 'https://word-api-hmlg.vercel.app/api/validate';
+const API_URL = 'https://word-api-pied.vercel.app/api/validate';
 
 export async function validateWord(word) {
     const response = await fetch(`${API_URL}?word=${encodeURIComponent(word)}`);

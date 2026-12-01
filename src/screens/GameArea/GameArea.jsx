@@ -4,7 +4,8 @@ import Timer from '../../components/Timer/Timer';
 import Input from '../../components/Input/Input';
 import Score from '../../components/Score/Score';
 
-function GameArea() {
+
+function GameArea({onRetry}) {
   const [finish, setFinish] = useState(false);
   const [cheated, setCheated] = useState(false);
   const finishedRef = useRef(false);
@@ -39,7 +40,14 @@ function GameArea() {
         setIsChecking={setIsChecking}
         cheated={cheated}
       />
+      <div className="score-area">
       <Score value={score}/>
+      {finish && (
+        <button type="button" className="retry-button" onClick={onRetry}>
+          Reintentar
+        </button>
+      )}
+    </div>
     </section>
   )
 }

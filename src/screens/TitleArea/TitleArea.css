@@ -17,20 +17,23 @@
   display: block;
   margin: clamp(2rem, 8vw, 6rem) auto 0;
   padding: 0;
-  border: none;
-  background: transparent;
+  background: #cbda29;;
   cursor: pointer;
-  width: clamp(125px, 10vw, 225px);
+  width: fit-content;
+  font-family: 'Press Start 2P', monospace;
+  font-size: clamp(2rem, 6vw, 3rem);
+  color: #ffffff;
+  text-shadow: 0 0 10px rgba(218, 214, 14, 0.8);
+  outline: none;
+  text-transform: uppercase;
+  border-radius: 5%;
+  height: clamp(80px, 8vw, 80px);
+  border-color: #bac817;
+  border-width: 10px;
 }
 
-.start-image {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-.start-image:hover {
-  opacity: 0.8;
+.start-button:hover {
+  text-shadow: 0 0 12px rgba(194, 173, 12, 0.8);
 }
 
 /* evitar que se aplaste todo en vista mobile */

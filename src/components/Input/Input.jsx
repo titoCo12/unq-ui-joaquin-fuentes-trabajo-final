@@ -6,21 +6,18 @@ import { normalize } from '../../utils/normalize.js';
 import WordChain from '../WordChain/WordChain';
 
 
-function Input({finish, scoreChange, resetTimer, isChecking, setIsChecking, cheated}) {
+function Input({finish, scoreChange, resetTimer, isChecking, setIsChecking, cheated, words, addWord}) {
     const [word, setWord] = useState('');
     const [nextLetter, setNextLetter] = useState('');
     const [message, setMessage] = useState({text: '', rejected: false});
     const accept = (text) => setMessage({text, rejected: false});
     const reject = (text) => setMessage({text, rejected: true});
     const finishRef = useRef(finish);
-    const usedWords = useRef([]);
-    const [chain, setChain] = useState([]);
 
     useEffect(() => {
         finishRef.current = finish;
         if (finish) {
             setWord('');
-            usedWords.current = [];
         }
 
     }, [finish]);
@@ -40,7 +37,7 @@ function Input({finish, scoreChange, resetTimer, isChecking, setIsChecking, chea
                 return;
             }
 
-            if (usedWords.current.includes(normalizedWord)) {
+            if (words.includes(normalizedWord)) {
                 reject(`La palabra "${word}" \nya fue utilizada`);
                 return;
             }
@@ -57,8 +54,7 @@ function Input({finish, scoreChange, resetTimer, isChecking, setIsChecking, chea
             resetTimer(15);
             setNextLetter(lastLetter);
             setWord(lastLetter);
-            usedWords.current.push(normalizedWord);
-            setChain(prev => [normalizedWord, ...prev].slice(0, 8));
+            addWord(normalizedWord);
             accept(`+${score}`);
         } catch {
             reject('No se pudó validar la palabra :(');
@@ -79,7 +75,7 @@ function Input({finish, scoreChange, resetTimer, isChecking, setIsChecking, chea
                 rejected={finish || message.rejected}
             />
             <div className='input-anchor'>
-                <WordChain words={chain} />
+                <WordChain words={words.slice(-8).reverse()} />
                 <input 
                     className='word-input' 
                     value = {word}

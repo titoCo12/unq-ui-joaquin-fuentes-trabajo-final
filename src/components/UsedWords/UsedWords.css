@@ -1,0 +1,42 @@
+.used-words {
+    width: min(90vw, 400px);
+    background: #1a1a1a;
+    border: 3px solid #284e95;
+    font-family: 'Press Start 2P', monospace;
+    text-align: center;
+    text-transform: uppercase;
+    margin: 0 10rem 
+}
+
+.used-words-title {
+    margin: 0;
+    padding: 1rem;
+    border-bottom: 3px solid #284e95;
+    color: #ffffff;
+    font-size: 0.9rem;
+}
+
+.used-words-list {
+    max-height: 150px;
+    overflow-y: auto;
+    margin: 0;
+    padding: 1rem;
+    color: #eeff00;
+    font-size: 0.8rem;
+    line-height: 2;
+    overflow-wrap: anywhere;
+}
+
+@media (min-width: 1100px) {
+    .used-words {
+        position: fixed;
+        right: 2rem;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 280px;
+    }
+
+    .used-words-list {
+        max-height: 40vh;
+    }
+}

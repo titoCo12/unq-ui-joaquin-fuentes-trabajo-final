@@ -3,7 +3,7 @@ import './GameArea.css';
 import Timer from '../../components/Timer/Timer';
 import Input from '../../components/Input/Input';
 import Score from '../../components/Score/Score';
-
+import UsedWords from '../../components/UsedWords/UsedWords';
 
 function GameArea({onRetry}) {
   const [finish, setFinish] = useState(false);
@@ -22,6 +22,8 @@ function GameArea({onRetry}) {
   const handleScoreChange = useCallback((value) => setScore(prev => prev + value), []);
   const handleTimeReset = () => setTime(15);
   const hasStarted = score > 0;
+  const [words, setWords] = useState([]);
+  const handleAddWord = (newWord) => setWords(prev => [...prev, newWord]);
 
   return (
     <section className="game-area">
@@ -39,6 +41,8 @@ function GameArea({onRetry}) {
         isChecking={isChecking}
         setIsChecking={setIsChecking}
         cheated={cheated}
+        words={words}
+        addWord={handleAddWord}
       />
       <div className="score-area">
       <Score value={score}/>
@@ -47,6 +51,7 @@ function GameArea({onRetry}) {
           Reintentar
         </button>
       )}
+      {finish && <UsedWords words={words} />}
     </div>
     </section>
   )

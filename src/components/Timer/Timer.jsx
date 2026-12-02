@@ -1,4 +1,4 @@
-import {useState, useEffect} from 'react'
+import {useEffect} from 'react'
 import './Timer.css';
 
 function Timer({onFinish, setTime, time, paused, hasStarted}) {

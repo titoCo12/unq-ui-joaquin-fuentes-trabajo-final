@@ -16,10 +16,6 @@ function Input({finish, scoreChange, resetTimer, isChecking, setIsChecking, chea
 
     useEffect(() => {
         finishRef.current = finish;
-        if (finish) {
-            setWord('');
-        }
-
     }, [finish]);
 
     const handleSubmit = async (e) => {
@@ -78,7 +74,7 @@ function Input({finish, scoreChange, resetTimer, isChecking, setIsChecking, chea
                 <WordChain words={words.slice(-8).reverse()} />
                 <input 
                     className='word-input' 
-                    value = {word}
+                    value={finish ? '' : word}
                     onChange={(e) => setWord(e.target.value)}
                     onKeyDown={(e) => {
                         if (e.key === ' ' || /[0-9]/.test(e.key)) e.preventDefault()

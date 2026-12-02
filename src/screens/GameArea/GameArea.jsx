@@ -5,7 +5,7 @@ import Input from '../../components/Input/Input';
 import Score from '../../components/Score/Score';
 import UsedWords from '../../components/UsedWords/UsedWords';
 
-function GameArea({onRetry}) {
+function GameArea({onRetry, onMenu}) {
   const [finish, setFinish] = useState(false);
   const [cheated, setCheated] = useState(false);
   const finishedRef = useRef(false);
@@ -27,13 +27,23 @@ function GameArea({onRetry}) {
 
   return (
     <section className="game-area">
-      <Timer 
-        onFinish={handleFinish} 
-        setTime={setTime} 
-        time={time} 
-        paused={!hasStarted || isChecking}
-        hasStarted={hasStarted}
-      />
+      <button type="button" className="menu-button" onClick={onMenu}>
+        {'<--'}
+      </button>
+      <div className="timer-area">
+        <Timer 
+          onFinish={handleFinish} 
+          setTime={setTime} 
+          time={time} 
+          paused={!hasStarted || isChecking}
+          hasStarted={hasStarted}
+        />
+        {finish && (
+          <button type="button" className="retry-button" onClick={onRetry}>
+            Reintentar
+          </button>
+        )}
+      </div>
       <Input 
         finish={finish} 
         scoreChange={handleScoreChange} 
@@ -46,11 +56,6 @@ function GameArea({onRetry}) {
       />
       <div className="score-area">
       <Score value={score}/>
-      {finish && (
-        <button type="button" className="retry-button" onClick={onRetry}>
-          Reintentar
-        </button>
-      )}
       {finish && <UsedWords words={words} />}
     </div>
     </section>

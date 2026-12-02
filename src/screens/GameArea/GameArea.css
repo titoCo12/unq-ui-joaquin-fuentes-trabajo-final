@@ -36,3 +36,37 @@
 .retry-button:hover {
   text-shadow: 0 0 12px rgba(194, 173, 12, 0.8);
 }
+
+.timer-area {
+  position: relative;
+}
+
+.retry-button {
+  position: absolute;
+  top: calc(100% + 1.5rem);
+  left: 50%;
+  transform: translateX(-50%);
+  margin: 0;
+}
+
+.menu-button {
+  position: fixed;
+  top: 1rem;
+  left: 1rem;
+  z-index: 10;
+  padding: 0.6em 0.8em;
+  background: #cbda29;
+  border: 5px solid #a0ad10;
+  border-radius: 5%;
+  cursor: pointer;
+  font-family: 'Press Start 2P', monospace;
+  font-size: clamp(0.6rem, 1.5vw, 0.9rem);
+  color: #600404;
+  text-shadow: 0 0 10px rgba(255, 55, 0, 0.8);
+  text-transform: uppercase;
+  outline: none;
+}
+
+.menu-button:hover {
+  text-shadow: 0 0 12px rgb(255, 0, 0);
+}

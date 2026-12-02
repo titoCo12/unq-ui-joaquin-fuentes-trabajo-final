@@ -30,10 +30,22 @@
   height: clamp(80px, 8vw, 80px);
   border-color: #bac817;
   border-width: 10px;
+  position: relative;
+  --chain-border: 10px;
 }
 
-.start-button:hover {
-  text-shadow: 0 0 12px rgba(194, 173, 12, 0.8);
+.start-button::after {
+  content: '';
+  position: absolute;
+  inset: calc(-1 * var(--chain-border) - 0.2em);
+  background: url('../../assets/chain.png') center / contain no-repeat;
+  image-rendering: pixelated;
+  pointer-events: none;
+  opacity: 75%;
+}
+
+.start-button:hover::after {
+  background-image: url('../../assets/chain-broken.png');
 }
 
 /* evitar que se aplaste todo en vista mobile */
